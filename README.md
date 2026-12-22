@@ -1,24 +1,14 @@
 # RX100: automatic GPS acceleration tester
+Test only on a closed, private road, and do not look at the screen while riding.
 
 Kotlin, native Android views, package `com.rx100.speed`, Android 8.0+.
 Presets: 0-40, 0-50, 0-60, 0-100 km/h.
 
 ## Get the APK using only your phone
 
-1. Sign in at github.com in your browser. Create a new repository (Private is best), and tick "Add a README".
-2. In the repository: Add file > Upload files. Choose `RX100-project.zip` (do not unzip it) and commit.
-3. Add file > Create new file. As the name type exactly `.github/workflows/build-apk.yml`.
-   Paste the whole contents of `build-apk.yml` and commit.
-4. Open the Actions tab. "Build RX100 APK" starts by itself; wait for a green tick.
-5. Open the repository's Releases page and download `RX100-release.apk`.
 
-If the build shows a red cross, open the failed step, copy the lines that start with `e:` or
-`What went wrong`, and send them to whoever is fixing the project.
+ Open the repository's Releases page and download `RX100-release.apk`.
 
-## Or build on a computer
-
-Open the `RX100` folder in Android Studio, then Build > Build APK(s). Or run `./gradlew assembleRelease`
-(JDK 17+ and the Android SDK needed). Output: `app/build/outputs/apk/`.
 
 ## Install
 
@@ -48,9 +38,4 @@ The app must stay open and on screen. There is no background testing.
 Many phones deliver GPS only once per second, so expect differences of a few tenths of a second
 compared with dedicated timing equipment. This is not a certified timer.
 
-Test only on a closed course or private road, and do not look at the screen while riding.
 
-## Note on the signing key
-
-`rx100.keystore` (password in `app/build.gradle.kts`) exists so your updates install over each other.
-It is for personal sideloading only.
