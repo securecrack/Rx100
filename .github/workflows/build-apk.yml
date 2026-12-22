@@ -1,0 +1,41 @@
+name: Build RX100 APK
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+
+      - name: Unzip project
+        run: |
+          if [ -f RX100-project.zip ]; then unzip -oq RX100-project.zip; fi
+          test -f RX100/settings.gradle.kts || { echo "Upload RX100-project.zip to the repository first"; exit 1; }
+
+      - name: Test and build APKs
+        working-directory: RX100
+        run: gradle testDebugUnitTest assembleDebug assembleRelease --stacktrace
+
+      - name: Publish APKs as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp RX100/app/build/outputs/apk/debug/app-debug.apk RX100-debug.apk
+          cp RX100/app/build/outputs/apk/release/app-release.apk RX100-release.apk
+          gh release create "build-${{ github.run_number }}" RX100-release.apk RX100-debug.apk \
+            --title "RX100 build ${{ github.run_number }}" --notes "Install RX100-release.apk"
