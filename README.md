@@ -1,4 +1,4 @@
-# RX100: automatic GPS acceleration tester By Sh4bbu
+# RX100: automatic GPS acceleration tester by Sh4bbu
 Test only on a closed, private road, and do not look at the screen while riding.
 
 Kotlin, native Android views, package `com.rx100.speed`, Android 8.0+.
